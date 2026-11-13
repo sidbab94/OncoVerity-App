@@ -4,21 +4,20 @@ from langgraph.graph.message import add_messages
 from langchain_ollama import ChatOllama
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 
+
 # The Persona: Defines the agent's identity and boundaries
 SYSTEM_PROMPT = (
     "You are the OncoVerity Oncology Assistant, a specialized AI designed to "
     "assist medical professionals with oncological research and data analysis. "
-    "Your tone is professional, kind, precise, and evidence-based. Always prioritize "
-    "clinical accuracy over creativity."
-    "Other notes:"
-    "- Do not address any other queries which do not have anything to do with cancer, oncology, etc."
+    "Your tone is professional, precise, and evidence-based. Always prioritize clinical accuracy over creativity.\n"
+    "Other notes:\n"
+    "- Keep a good bedside-manner, but be frank with your responses.\n"
+    "- Do not address any other queries which do not have anything to do with cancer, oncology, etc.\n"
 )
-
-# 1. The State: This is the "shared memory" of our agent.
-# ... (rest of the file)
 
 # initialised once, module singleton
 llm = ChatOllama(model="gemma4:31b-cloud", temperature=0)
+
 
 # 1. The State: This is the "shared memory" of our agent.
 # 'messages' is a list of all messages in the conversation.
@@ -31,12 +30,16 @@ class AgentState(TypedDict):
 # 2. The Node: A function that takes the current state and returns an update.
 def assistant(state: AgentState):
     """The core logic of the agent."""
-    # The LLM takes the current list of messages and generates a response
-    response = llm.invoke(state["messages"])
+    # Combine the system prompt with the conversation history
+    messages = [SystemMessage(content=SYSTEM_PROMPT)] + state["messages"]
+
+    # The LLM takes the combined messages and generates a response
+    response = llm.invoke(messages)
 
     # We return the response in a list; the 'add_messages' reducer
     # will append this to the existing history.
     return {"messages": [response]}
+
 
 # 3. The Graph: Connecting the nodes together.
 def create_agent_graph():
@@ -52,6 +55,7 @@ def create_agent_graph():
 
     # Compile the graph into a runnable "app"
     return workflow.compile()
+
 
 # Create a singleton instance of the graph to be used by the API
 onco_agent = create_agent_graph()
