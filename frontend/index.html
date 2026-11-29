@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- This page is a small chat UI for the OncoVerity backend. -->
+<html lang="en">
+<head>
+  <!-- Character encoding and responsive layout settings -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Browser tab title -->
+  <title>OncoVerity Chat</title>
+
+  <!-- Shared styles for this page -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Main wrapper keeps all page content contained and centered -->
+  <main class="app">
+    <!-- Top title area that explains what page the user is on -->
+    <header class="header">
+      <h1>OncoVerity</h1>
+      <p class="subtitle">Oncology assistant chat frontend</p>
+    </header>
+
+    <!-- Conversation area. JavaScript adds user/assistant messages here. -->
+    <section id="chatLog" class="chat-log" aria-live="polite"></section>
+
+    <!-- Input area. Submitting this form triggers the JavaScript request. -->
+    <form id="chatForm" class="composer">
+      <!-- Label is hidden visually but helps screen readers -->
+      <label for="messageInput" class="sr-only">Message</label>
+      <input
+        id="messageInput"
+        type="text"
+        placeholder="Ask an oncology question..."
+        autocomplete="off"
+        required
+      />
+      <button id="sendButton" type="submit">Send</button>
+    </form>
+
+    <!-- Status line for loading, success, or error messages -->
+    <p id="status" class="status" role="status"></p>
+  </main>
+
+  <!-- Plain JavaScript only here. This runs directly in the browser. -->
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+/* =========================================================
+   Design tokens
+   Update these first when you want to change the overall theme.
+   ========================================================= */
+:root {
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --assistant: #eef2ff;
+  --user: #dcfce7;
+}
+
+/* =========================================================
+   Global reset
+   Keeps browser differences from changing spacing and widths.
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* =========================================================
+   Main page layout
+   Small, centered app shell with vertical stacking.
+   ========================================================= */
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* =========================================================
+   Header
+   Title and supporting description at the top of the chat.
+   ========================================================= */
+.header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Chat log
+   Scrollable area where conversation messages appear.
+   ========================================================= */
+.chat-log {
+  flex: 1;
+  min-height: 240px;
+  padding: 1rem;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* =========================================================
+   Message bubbles
+   Shared layout for all user and assistant messages.
+   Use the .user and .assistant modifiers for colors.
+   ========================================================= */
+.message {
+  max-width: 80%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: var(--user);
+}
+
+.message.assistant {
+  align-self: flex-start;
+  background: var(--assistant);
+}
+
+/* =========================================================
+   Composer
+   Input row where the user writes and sends a message.
+   ========================================================= */
+.composer {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Allows the input to take all available horizontal space */
+.composer input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Button color, spacing, and clickable cursor */
+.composer button {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Disabled state during an active request */
+.composer button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   Status
+   Short helper text to show loading, success, or errors.
+   ========================================================= */
+.status {
+  min-height: 1.2rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* =========================================================
+   Screen-reader-only helper
+   Hidden visually but available to assistive technology.
+   ========================================================= */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
