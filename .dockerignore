@@ -1,0 +1,27 @@
+# Local environments
+.venv
+backend/.venv
+env/
+venv/
+ENV/
+
+# IDE/editor files
+.vscode
+.idea
+
+# Local Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Git and local docs build artifacts
+.git
+docs/_build
+
+# Generated or throwaway files
+backend/=2.7.4
+```
