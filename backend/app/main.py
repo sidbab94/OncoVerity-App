@@ -1,6 +1,8 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from pathlib import Path
 from typing import Optional
 
 from fastapi.concurrency import run_in_threadpool
@@ -63,8 +65,13 @@ async def chat_endpoint(request: ChatRequest):
     sources=["OncoVerity Agent"],
   )
 
-@app.get("/")
-async def root():
-  return {"status": "online", "project": "OncoVerity"}
+# Serve the cohesive frontend from the same FastAPI process.
+# This is the integration used by the combined Docker image.
+frontend_dir = Path(__file__).resolve().parents[2] / "frontend"
+app.mount(
+  "/",
+  StaticFiles(directory=str(frontend_dir), html=True),
+  name="frontend",
+)
 
 
