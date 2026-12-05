@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- This page is a small chat UI for the OncoVerity backend. -->
 <html lang="en">
+
 <head>
   <!-- Character encoding and responsive layout settings -->
   <meta charset="UTF-8" />
@@ -12,13 +13,13 @@
   <!-- Shared styles for this page -->
   <link rel="stylesheet" href="./styles.css" />
 </head>
+
 <body>
   <!-- Main wrapper keeps all page content contained and centered -->
   <main class="app">
     <!-- Top title area that explains what page the user is on -->
     <header class="header">
       <h1>OncoVerity</h1>
-      <p class="subtitle">Oncology assistant chat frontend</p>
     </header>
 
     <!-- Conversation area. JavaScript adds user/assistant messages here. -->
@@ -28,21 +29,20 @@
     <form id="chatForm" class="composer">
       <!-- Label is hidden visually but helps screen readers -->
       <label for="messageInput" class="sr-only">Message</label>
-      <input
-        id="messageInput"
-        type="text"
-        placeholder="Ask an oncology question..."
-        autocomplete="off"
-        required
-      />
-      <button id="sendButton" type="submit">Send</button>
+      <input id="messageInput" type="text" placeholder="What's on your mind today?" autocomplete="off" required />
+      <button id="sendButton" class="accent" type="submit">↪</button>
     </form>
 
     <!-- Status line for loading, success, or error messages -->
     <p id="status" class="status" role="status"></p>
   </main>
 
+  <!-- Libraries for safe Markdown rendering, used by assistant responses only. -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+
   <!-- Plain JavaScript only here. This runs directly in the browser. -->
   <script src="./app.js"></script>
 </body>
+
 </html>

@@ -12,8 +12,9 @@
    You can change request/response handling in this file.
    ========================================================= */
 
-// Backend address. Change this if FastAPI runs on another host or port.
-const API_URL = "http://127.0.0.1:8000/chat";
+// Use a same-origin path. This works during local development with separate
+// frontend/backend servers if proxied, and in the combined Docker image.
+const API_URL = "/chat";
 
 // DOM references used throughout the script.
 // This app uses plain JavaScript, with no framework.
@@ -103,11 +104,22 @@ function appendMessage(role, text) {
   const message = document.createElement("div");
   message.className = `message ${role}`;
 
-  // textContent is safer than innerHTML because it displays plain text only.
-  message.textContent = text;
-  chatLog.appendChild(message);
+  if (role === "assistant" && window.marked && window.DOMPurify) {
+    // 1. Marked turns the model's Markdown into normal HTML.
+    // 2. DOMPurify removes any unsafe HTML before it is inserted.
+    const renderedHTML = window.marked.parse(text, {
+      gfm: true,       // GitHub-Flavored Markdown: tables, tasks, etc.
+      breaks: true     // Convert single newlines into <br> as well.
+    });
+    message.innerHTML = window.DOMPurify.sanitize(renderedHTML, {
+      USE_PROFILES: { html: true }
+    });
+  } else {
+    // User messages and fallback mode stay as escaped plain text.
+    message.textContent = text;
+  }
 
-  // Keep the newest message visible.
+  chatLog.appendChild(message);
   chatLog.scrollTop = chatLog.scrollHeight;
 }
 
