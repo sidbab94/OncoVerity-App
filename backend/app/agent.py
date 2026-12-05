@@ -1,3 +1,5 @@
+import os
+
 from typing import Annotated, TypedDict
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
@@ -16,7 +18,11 @@ SYSTEM_PROMPT = (
 )
 
 # initialised once, module singleton
-llm = ChatOllama(model="gemma4:31b-cloud", temperature=0)
+llm = ChatOllama(
+    model="gemma4:31b-cloud",
+    temperature=0,
+    base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
+)
 
 
 # 1. The State: This is the "shared memory" of our agent.
