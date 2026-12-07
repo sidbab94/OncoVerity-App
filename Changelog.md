@@ -4,7 +4,7 @@ All notable changes to OncoVerity will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.1.0] - 2026-11-29
+## [0.1.0] - 2026-12-07
 
 ### Added
 
@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Combined Docker deployment with `Dockerfile` and `.dockerignore`.
 - Safe Markdown rendering for assistant responses using `marked` and DOMPurify.
 - `/bigpicture` workflow documentation for updating `docs/big-picture.md`.
+- Simple GitHub Actions workflow for testing and Docker builds on tag pushes.
 
 ### Changed
 
